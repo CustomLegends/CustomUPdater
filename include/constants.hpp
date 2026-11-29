@@ -77,6 +77,10 @@ constexpr const char* WIPE_ALWAYS_KEEP[] = {
     "/backup",
     "/payload.bin",
     "/config/aio-switch-updater",
+    "/switchroot",  // Android / Linux (L4T)
+    "/roms",
+    "/JKSV",  // JKSV save backups
+    "/config/JKSV",
 };
 
 constexpr const char CHEATS_URL_TITLES[] = "https://github.com/HamletDuFromage/switch-cheats-db/releases/latest/download/titles.zip";

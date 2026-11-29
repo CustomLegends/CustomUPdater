@@ -141,6 +141,8 @@ static int load_keep(void)
         "config/aio-switch-updater", SWAP_STAGING,
         /* Android / Linux (L4T) and the hekate entries that boot them */
         "switchroot", "bootloader/ini",
+        /* roms and JKSV save backups + settings */
+        "roms", "JKSV", "config/JKSV",
     };
     g_keepCount = 0;
     for (unsigned i = 0; i < sizeof(always) / sizeof(always[0]); i++) add_keep(always[i]);
