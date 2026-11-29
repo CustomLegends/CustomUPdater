@@ -262,6 +262,24 @@ namespace util {
             return false;
         }
 
+        // Copies everything from romfs:/branding_sd over destRoot (same layout as the SD card).
+        // Used for the hekate config, boot logo and images that must survive any pack.
+        void applyBranding(const std::string& destRoot)
+        {
+            std::error_code ec;
+            const std::filesystem::path base(BRANDING_DIR);
+            if (!std::filesystem::exists(base, ec)) return;
+            for (std::filesystem::recursive_directory_iterator it(base, ec), end; !ec && it != end; it.increment(ec)) {
+                if (!it->is_regular_file(ec)) continue;
+                const std::string name = it->path().filename().string();
+                if (name == "README.txt" || name == ".gitkeep") continue;
+                const std::string rel = it->path().lexically_relative(base).generic_string();
+                const std::string dest = destRoot + ((!destRoot.empty() && destRoot.back() == '/') ? "" : "/") + rel;
+                fs::createTree(dest);
+                if (!fs::copyFile(it->path().string(), dest)) brls::Logger::error("branding: could not copy {}", rel);
+            }
+        }
+
         bool stageFullPack()
         {
             std::error_code ec;
@@ -286,6 +304,8 @@ namespace util {
             if (!std::filesystem::exists(std::string(STAGING_DIR) + "/atmosphere", ec) && !std::filesystem::exists(std::string(STAGING_DIR) + "/bootloader", ec)) {
                 return stageFailed("Das Pack enthaelt weder /atmosphere noch /bootloader. / The pack has neither /atmosphere nor /bootloader.");
             }
+
+            applyBranding(STAGING_DIR);
 
             std::set<std::string> keep;
             for (const char* k : WIPE_ALWAYS_KEEP) keep.insert(k);
@@ -377,11 +397,13 @@ namespace util {
             case contentType::custom: {
                 int preserveInis = showDialogBoxBlocking("menus/utils/overwrite_inis"_i18n, "menus/common/yes"_i18n, "menus/common/no"_i18n);
                 extract::extract(CUSTOM_FILENAME, ROOT_PATH, preserveInis);
+                applyBranding(ROOT_PATH);
                 break;
             }
             case contentType::bootloaders: {
                 int preserveInis = showDialogBoxBlocking("menus/utils/overwrite_inis"_i18n, "menus/common/yes"_i18n, "menus/common/no"_i18n);
                 extract::extract(BOOTLOADER_FILENAME, ROOT_PATH, preserveInis);
+                applyBranding(ROOT_PATH);
                 break;
             }
             case contentType::ams_cfw: {
@@ -398,6 +420,7 @@ namespace util {
                     fs::removeDirContentsExcept(AMS_CONTENTS, preserved);
                 }
                 extract::extract(AMS_FILENAME, ROOT_PATH, preserveInis);
+                applyBranding(ROOT_PATH);
                 break;
             }
             case contentType::full_pack: {

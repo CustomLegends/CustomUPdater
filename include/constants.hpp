@@ -150,6 +150,9 @@ constexpr const char HOMEBREW[] = "/config/aio-switch-updater/language.json";
 
 constexpr const char ROMFS_PATH[] = "romfs:/";
 constexpr const char ROMFS_FORWARDER[] = "romfs:/aiosu-forwarder.nro";
+// Files below this folder (same layout as the SD card, e.g. bootloader/hekate_ipl.ini) are copied over
+// every installed pack, so the Custom Legends hekate config, logo and images always win.
+constexpr const char BRANDING_DIR[] = "romfs:/branding_sd";
 constexpr const char FORWARDER_PATH[] = "/config/aio-switch-updater/aiosu-forwarder.nro";
 
 constexpr const char DAYBREAK_PATH[] = "/switch/daybreak.nro";

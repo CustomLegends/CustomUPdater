@@ -140,7 +140,7 @@ static int load_keep(void)
         "Nintendo", "emuMMC", "backup", "payload.bin", "payload.bin.aio",
         "config/aio-switch-updater", SWAP_STAGING,
         /* Android / Linux (L4T) and the hekate entries that boot them */
-        "switchroot", "bootloader/ini", "bootloader/res",
+        "switchroot", "bootloader/ini",
     };
     g_keepCount = 0;
     for (unsigned i = 0; i < sizeof(always) / sizeof(always[0]); i++) add_keep(always[i]);
@@ -207,7 +207,7 @@ static int is_under_kept(const char *rel)
  * is ever deleted (user payloads stay even if the pack has no newer ones). */
 static int is_merge(const char *rel)
 {
-    static const char *const m[] = {"bootloader/payloads"};
+    static const char *const m[] = {"bootloader/payloads", "bootloader/res"};
     for (unsigned i = 0; i < sizeof(m) / sizeof(m[0]); i++)
         if (ieq(rel, m[i]) || (istartsn(rel, m[i], strlen(m[i])) && rel[strlen(m[i])] == '/')) return 1;
     return 0;
