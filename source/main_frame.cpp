@@ -8,6 +8,7 @@
 #include "ams_tab.hpp"
 #include "apps_tab.hpp"
 #include "download.hpp"
+#include "info_tab.hpp"
 #include "fs.hpp"
 #include "language_tab.hpp"
 #include "list_download_tab.hpp"
@@ -92,6 +93,12 @@ MainFrame::MainFrame() : TabFrame()
 
     if (!util::getBoolValue(hideStatus, "language"))
         this->addTab("menus/tools/language"_i18n, new LanguageTab());
+
+    // Info tab at the very bottom. Hide it with "info": true in hide_tabs.json.
+    if (!util::getBoolValue(hideStatus, "info")) {
+        this->addSeparator();
+        this->addTab("info/tab_title"_i18n, new InfoTab());
+    }
 
     this->registerAction("", brls::Key::B, [this] { return true; });
 }

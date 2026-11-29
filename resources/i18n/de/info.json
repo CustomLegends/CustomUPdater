@@ -1,0 +1,9 @@
+{
+    "tab_title": "Info",
+    "about_title": "Wer steckt hinter dieser App?",
+    "about_text": "Ich bin Custom Legends. Ich entwickle den CustomUpdater und stelle die CFW-Pakete zusammen, die du hier direkt von GitHub herunterladen und installieren kannst.",
+    "community_title": "YouTube und Discord",
+    "community_text": "Ich habe einen YouTube-Kanal „Custom Legends“ und einen Discord-Server. Du bist herzlich eingeladen, dem Server beizutreten, Fragen zu stellen und dich mit anderen auszutauschen. Den Einladungslink zum Discord findest du unter jedem meiner YouTube-Videos.",
+    "github_title": "Warum gibt es einen GitHub-Login?",
+    "github_text": "Die App holt Pakete, Apps und Updates von GitHub und fragt dort nach neuen Versionen. Ohne Anmeldung erlaubt GitHub nur 60 Abfragen pro Stunde. Das ist schnell aufgebraucht, vor allem mit den Tabs „Updates“ und „Eigene Links“. Mit Anmeldung sind es 5000 Abfragen pro Stunde.\n\nDie Anmeldung ist freiwillig. Die App bekommt nur Lesezugriff auf öffentliche Daten. Sie kann nichts an deinem GitHub-Konto ändern und sieht weder deine Repos noch private Daten. Dein Zugang liegt nur auf deiner SD-Karte (/config/aio-switch-updater/github_token.json) und wird nur an GitHub gesendet.\n\nAnmelden und abmelden kannst du im Tab „Updates“. Du kannst den Zugang außerdem jederzeit bei GitHub unter Settings → Applications widerrufen."
+}

@@ -1,0 +1,9 @@
+{
+    "tab_title": "Info",
+    "about_title": "Who is behind this app?",
+    "about_text": "I am Custom Legends. I develop the CustomUpdater and put together the CFW packs you can download and install here straight from GitHub.",
+    "community_title": "YouTube and Discord",
+    "community_text": "I run a YouTube channel called \"Custom Legends\" and a Discord server. You are welcome to join the server, ask questions and chat with others. You will find the Discord invite link under each of my YouTube videos.",
+    "github_title": "Why is there a GitHub sign-in?",
+    "github_text": "The app gets packs, apps and updates from GitHub and asks it for new versions. Without signing in, GitHub allows only 60 requests per hour. That runs out quickly, especially with the \"Updates\" and \"Custom links\" tabs. When signed in you get 5000 requests per hour.\n\nSigning in is optional. The app only gets read access to public data. It cannot change anything on your GitHub account and sees neither your repos nor private data. Your access is stored only on your SD card (/config/aio-switch-updater/github_token.json) and is sent to GitHub only.\n\nYou can sign in and out in the \"Updates\" tab. You can also revoke the access at any time on GitHub under Settings → Applications."
+}
