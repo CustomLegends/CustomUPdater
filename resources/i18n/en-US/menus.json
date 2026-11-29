@@ -133,7 +133,7 @@
         "app": "app",
         "cfw": "CFW",
         "ams": "Atmosphère",
-        "ams_text": "◆ Here you find the Custom Legends CFW packs, straight from GitHub (github.com/CustomLegends/Download-all).\n◆ A pack is downloaded, checked and then you are asked whether the SD card should be wiped first.",
+        "ams_text": "◆ Here you find the Custom Legends CFW packs, straight from GitHub (github.com/CustomLegends/Download-all).\n◆ A pack is downloaded and checked. At the next boot the updater replaces the CFW files. Your own files (Android, Linux, roms, apps) are kept.",
         "cfw_text": "◆ Alternative CFWs, bootloaders.",
         "bootloaders_text": "◆ Download and update bootloaders.",
         "cheats": "cheats",
@@ -326,9 +326,8 @@
         "apply_failed": "Could not apply the colour. Make sure {} are connected and try again.\nError: {}"
     },
     "full_pack": {
-        "verified": "Pack verified OK: {} files, {:.1f} MB.\n\nWIPE = delete EVERYTHING on the SD card except /Nintendo, /emuMMC, /backup, /payload.bin, this app + its config and anything listed in preserve.txt, then install the pack.\n\nKeep the console charged/plugged in until it says done.",
+        "verified": "Pack verified OK: {} files, {:.1f} MB.\n\nThe CFW files are replaced at the next boot. Android, Linux, roms and your own apps are kept.\n\nKeep the console plugged in until everything is done.",
         "cancel": "Cancel",
-        "no_wipe": "Install without wiping",
-        "wipe": "Wipe SD & install"
+        "continue": "Continue"
     }
 }

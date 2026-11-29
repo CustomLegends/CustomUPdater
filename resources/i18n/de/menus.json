@@ -133,7 +133,7 @@
         "latest_cheats": "Neueste Version",
         "app": "App",
         "cfw": "CFW",
-        "ams_text": "◆ Hier findest du die CFW-Packs von Custom Legends direkt von GitHub (github.com/CustomLegends/Download-all).\n◆ Ein Pack wird geladen, geprüft, und du wirst gefragt, ob die SD-Karte vorher gelöscht werden soll.",
+        "ams_text": "◆ Hier findest du die CFW-Packs von Custom Legends direkt von GitHub (github.com/CustomLegends/Download-all).\n◆ Ein Pack wird geladen und geprüft. Beim Neustart ersetzt der Updater die CFW-Dateien. Deine eigenen Dateien (Android, Linux, Roms, Apps) bleiben erhalten.",
         "cfw_text": "◆ Alternative CFWs, Bootloaders.",
         "cheats": "Cheats",
         "links_not_found": "Die Packs konnten nicht von GitHub geladen werden. Stelle sicher, dass deine Switch Internetzugriff hat, und versuche es in ein paar Minuten erneut (GitHub begrenzt die Anzahl der Anfragen).",
@@ -329,9 +329,8 @@
         "apply_failed": "Die Farbe konnte nicht angewendet werden. Stelle sicher, dass {} verbunden sind, und versuche es erneut.\nFehler: {}"
     },
     "full_pack": {
-        "verified": "Pack geprüft: {} Dateien ({}).\n\nOK Konsole am Netzteil lassen!.",
+        "verified": "Pack geprüft: {} Dateien ({:.1f} MB).\n\nBeim Neustart werden die CFW-Dateien ersetzt. Android, Linux, Roms und deine eigenen Apps bleiben erhalten.\n\nLass die Konsole am Netzteil, bis alles fertig ist.",
         "cancel": "Abbrechen",
-        "no_wipe": "Überschreiben",
-        "wipe": "Neu Installieren"
+        "continue": "Weiter"
     }
 }

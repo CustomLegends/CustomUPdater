@@ -340,7 +340,9 @@ namespace util {
             const std::string text = fmt::format(
                 "menus/full_pack/verified"_i18n,
                 info.files, static_cast<double>(info.uncompressedSize) / 1048576.0);
-            const int choice = showDialogBoxBlocking(text, "menus/full_pack/cancel"_i18n, "menus/full_pack/no_wipe"_i18n, "menus/full_pack/wipe"_i18n);
+            // Only one way to install: the CFW files are replaced at the next boot (staged swap).
+            // The "install without wiping" option is gone on purpose: it left old files behind.
+            const int choice = showDialogBoxBlocking(text, "menus/full_pack/cancel"_i18n, "menus/full_pack/continue"_i18n);
             if (choice == 0 || ProgressEvent::instance().getInterupt()) {
                 cancelStage();
                 return;
@@ -348,14 +350,7 @@ namespace util {
 
             ProgressEvent::instance().setInterupt(false);
             g_stagedSwap = false;
-
-            if (choice == 2) {
-                stageFullPack();
-                return;
-            }
-
-            ProgressEvent::instance().setStep(0);
-            extract::extract(FULLPACK_FILENAME, ROOT_PATH, false);
+            stageFullPack();
         }
     }  // namespace
 
